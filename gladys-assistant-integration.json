@@ -3,79 +3,100 @@
   "type": "device",
   "name": "Navitia (réseaux de transport français)",
   "description": {
-    "en": "Une API pour la plupart des réseaux urbains et régionaux français : prochains passages…",
-    "fr": "Intégration Navitia (réseaux de transport français) pour Gladys Assistant.",
-    "de": "Navitia (réseaux de transport français)-Integration für Gladys Assistant.",
-    "es": "Integración de Navitia (réseaux de transport français) para Gladys Assistant."
+    "en": "Next departures and disruptions of French transit networks, via Navitia.",
+    "fr": "Prochains passages et perturbations des réseaux français, via Navitia.",
+    "de": "Nächste Abfahrten und Störungen französischer Verkehrsnetze via Navitia.",
+    "es": "Próximas salidas e incidencias de las redes de transporte francesas (Navitia)."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-navitia-reseaux-de-transport-francais:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-navitia-reseaux-de-transport-francais/main/cover.png",
   "categories": ["transport"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create a free account on navitia.io to get an API key, then list the stop areas to follow (ids such as stop_area:SNCF:87271007).",
+        "fr": "Créez un compte gratuit sur navitia.io pour obtenir une clé d'API, puis listez les arrêts à suivre (identifiants du type stop_area:SNCF:87271007)."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.navitia.io/register",
+          "label": {
+            "en": "Get a Navitia API key",
+            "fr": "Obtenir une clé d'API Navitia"
+          }
+        },
+        {
+          "url": "https://doc.navitia.io",
+          "label": {
+            "en": "Navitia documentation",
+            "fr": "Documentation Navitia"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "API key",
+        "fr": "Clé d'API"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "coverage",
+      "type": "string",
+      "label": {
+        "en": "Coverage",
+        "fr": "Couverture"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "description": {
+        "en": "Navitia coverage of your network, e.g. sncf, fr-idf (Île-de-France) or fr-se.",
+        "fr": "Couverture Navitia de votre réseau, ex. sncf, fr-idf (Île-de-France) ou fr-se."
+      },
+      "placeholder": {
+        "en": "e.g. sncf",
+        "fr": "ex. sncf"
+      },
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "default": "sncf"
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "stop_areas",
+      "type": "string",
+      "label": {
+        "en": "Stop areas",
+        "fr": "Arrêts"
+      },
+      "description": {
+        "en": "Stop area ids, separated by commas or new lines. Add |Name after an id to name the device.",
+        "fr": "Identifiants d'arrêts, séparés par des virgules ou des retours à la ligne. Ajoutez |Nom après un identifiant pour nommer l'appareil."
+      },
+      "placeholder": {
+        "en": "stop_area:SNCF:87271007|Gare de Lyon",
+        "fr": "stop_area:SNCF:87271007|Gare de Lyon"
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often departures are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des passages, en secondes (une minute minimum)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +106,12 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the Navitia connection",
+        "fr": "Tester la connexion Navitia"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
-  "scene_triggers": [
-    {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
-      "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
-      },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
-        }
-      ],
-      "variables": [
-        {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
-        }
-      ]
-    }
-  ],
-  "scene_actions": [
-    {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
-      },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
-        }
-      ]
-    }
-  ],
-  "widgets": [
-    {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
-      },
-      "icon": "activity",
-      "action_timeout_seconds": 15
     }
   ]
 }

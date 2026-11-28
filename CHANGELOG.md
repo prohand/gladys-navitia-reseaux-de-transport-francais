@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Navitia (réseaux de transport français) integration, created from the Gladys JavaScript template.
+- Navitia integration: one device per configured stop area, with the minutes before the next two departures, a text summary of the next departures and the active disruptions (cloud, API key as a secret), plus a "Test the Navitia connection" action.
+- Real fr, de and es catalog descriptions and documentation.
+- A dedicated cover image (`cover.png`) replacing the template one.
+
+### Removed
+
+- The template's demo devices, weather provider, scenes and widgets.
 
 [Unreleased]: https://github.com/prohand/gladys-navitia-reseaux-de-transport-francais/commits/main

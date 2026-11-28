@@ -1,6 +1,6 @@
-# Navitia (réseaux de transport français)
+# Navitia (French transit networks)
 
-Une API pour la plupart des réseaux urbains et régionaux français : prochains passages…
+Follow the next departures and the disruptions of most French urban and regional networks, through the [Navitia](https://www.navitia.io) API.
 
 ## Installation
 
@@ -10,11 +10,14 @@ Une API pour la plupart des réseaux urbains et régionaux français : prochains
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+1. Create a free account on [navitia.io](https://www.navitia.io/register) and copy your **API key**.
+2. Pick the **coverage** of your network (`sncf`, `fr-idf` for Île-de-France, `fr-se`...).
+3. List the **stop areas** to follow, separated by commas or new lines (for example `stop_area:SNCF:87271007|Gare de Lyon`). The optional `|Name` gives the device its name. Find the ids with the Navitia `places` search.
+4. Save, then use **Test the Navitia connection**. The refresh interval is one minute at least.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Each stop area becomes a device, found by the scan of Gladys, with: minutes before the next departure, minutes before the following one, a text summary of the next departures (line, direction), and the active disruptions. Use them on dashboards and in scenes.
 
 ## Help
 
