@@ -16,6 +16,10 @@ the notes of the version's GitHub Release.
 - Real fr, de and es catalog descriptions and documentation.
 - A dedicated cover image (`cover.png`) replacing the template one.
 
+### Fixed
+
+- Store name shortened to "Navitia (transports français)": the store refuses names over 30 characters.
+
 ### Removed
 
 - The template's demo devices, weather provider, scenes and widgets.

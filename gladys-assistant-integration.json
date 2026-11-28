@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Navitia (réseaux de transport français)",
+  "name": "Navitia (transports français)",
   "description": {
     "en": "Next departures and disruptions of French transit networks, via Navitia.",
     "fr": "Prochains passages et perturbations des réseaux français, via Navitia.",

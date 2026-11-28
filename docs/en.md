@@ -5,7 +5,7 @@ Follow the next departures and the disruptions of most French urban and regional
 ## Installation
 
 1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Navitia (réseaux de transport français)** and click **Install**.
+2. Search for **Navitia (transports français)** and click **Install**.
 3. Wait for the container to start: the integration shows up in the list.
 
 ## Configuration
