@@ -1,16 +1,18 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "Navitia (réseaux de transport français)",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "Une API pour la plupart des réseaux urbains et régionaux français : prochains passages…",
+    "fr": "Intégration Navitia (réseaux de transport français) pour Gladys Assistant.",
+    "de": "Navitia (réseaux de transport français)-Integration für Gladys Assistant.",
+    "es": "Integración de Navitia (réseaux de transport français) para Gladys Assistant."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
+  "docker_image": "ghcr.io/prohand/gladys-navitia-reseaux-de-transport-francais:1.0.0",
   "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
+  "cover_image": "https://raw.githubusercontent.com/prohand/gladys-navitia-reseaux-de-transport-francais/main/cover.png",
+  "categories": ["transport"],
   "transports": ["local", "cloud"],
   "config_schema": [
     {
