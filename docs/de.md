@@ -5,7 +5,7 @@ Verfolgen Sie die nächsten Abfahrten und Störungen der meisten französischen 
 ## Installation
 
 1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
-2. Suchen Sie **Navitia (réseaux de transport français)** und klicken Sie auf **Installieren**.
+2. Suchen Sie **Navitia (transports français)** und klicken Sie auf **Installieren**.
 3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
 
 ## Konfiguration

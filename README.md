@@ -10,7 +10,7 @@ An external integration for [Gladys Assistant](https://gladysassistant.com), bui
 
 ## Install
 
-From Gladys: **Integrations** → external integrations store → **Navitia (réseaux de transport français)** → **Install**.
+From Gladys: **Integrations** → external integrations store → **Navitia (transports français)** → **Install**.
 
 User documentation: [English](docs/en.md) · [Français](docs/fr.md) · [Deutsch](docs/de.md) · [Español](docs/es.md).
 

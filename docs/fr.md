@@ -1,11 +1,11 @@
-# Navitia (réseaux de transport français)
+# Navitia (transports français)
 
 Suivez les prochains passages et les perturbations de la plupart des réseaux urbains et régionaux français, grâce à l'API [Navitia](https://www.navitia.io).
 
 ## Installation
 
 1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
-2. Cherchez **Navitia (réseaux de transport français)** et cliquez sur **Installer**.
+2. Cherchez **Navitia (transports français)** et cliquez sur **Installer**.
 3. Attendez le démarrage du conteneur : l'intégration apparaît dans la liste.
 
 ## Configuration

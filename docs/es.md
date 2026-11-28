@@ -5,7 +5,7 @@ Siga las próximas salidas y las incidencias de la mayoría de las redes urbanas
 ## Instalación
 
 1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
-2. Busque **Navitia (réseaux de transport français)** y haga clic en **Instalar**.
+2. Busque **Navitia (transports français)** y haga clic en **Instalar**.
 3. Espere a que arranque el contenedor: la integración aparece en la lista.
 
 ## Configuración
