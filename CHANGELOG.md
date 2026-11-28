@@ -14,6 +14,7 @@ the notes of the version's GitHub Release.
 
 - Navitia integration: one device per configured stop area, with the minutes before the next two departures, a text summary of the next departures and the active disruptions (cloud, API key as a secret), plus a "Test the Navitia connection" action.
 - Real fr, de and es catalog descriptions and documentation.
+- A dedicated cover image (`cover.png`) replacing the template one.
 
 ### Removed
 
