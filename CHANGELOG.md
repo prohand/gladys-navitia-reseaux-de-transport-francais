@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-28
+
 ### Added
 
 - Navitia integration: one device per configured stop area, with the minutes before the next two departures, a text summary of the next departures and the active disruptions (cloud, API key as a secret), plus a "Test the Navitia connection" action.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather provider, scenes and widgets.
 
-[Unreleased]: https://github.com/prohand/gladys-navitia-reseaux-de-transport-francais/commits/main
+[Unreleased]: https://github.com/prohand/gladys-navitia-reseaux-de-transport-francais/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/prohand/gladys-navitia-reseaux-de-transport-francais/releases/tag/v1.1.0
