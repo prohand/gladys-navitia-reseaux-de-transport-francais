@@ -8,8 +8,8 @@
     "de": "Nächste Abfahrten und Störungen französischer Verkehrsnetze via Navitia.",
     "es": "Próximas salidas e incidencias de las redes de transporte francesas (Navitia)."
   },
-  "version": "1.1.1",
-  "docker_image": "ghcr.io/prohand/gladys-navitia-reseaux-de-transport-francais:1.1.1",
+  "version": "1.2.0",
+  "docker_image": "ghcr.io/prohand/gladys-navitia-reseaux-de-transport-francais:1.2.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-navitia-reseaux-de-transport-francais/main/cover.png",
   "categories": ["transport"],
