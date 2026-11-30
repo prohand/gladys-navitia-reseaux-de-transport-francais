@@ -73,12 +73,57 @@ export function parseNavitiaDate(value, timeZone = TIMEZONE) {
   return new Date(guess);
 }
 
+// Disruption effects (GTFS-RT vocabulary used by Navitia), lower-cased: the
+// values of the `effect` filter of the `disruption_started` scene trigger.
+export const DISRUPTION_EFFECTS = [
+  'no_service',
+  'reduced_service',
+  'significant_delays',
+  'detour',
+  'additional_service',
+  'modified_service',
+  'stop_moved',
+  'other_effect',
+];
+
+// Some message channels carry HTML: keep the plain text only.
+const plainText = (value) =>
+  String(value ?? '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/**
+ * Normalize one Navitia disruption.
+ * @returns {{ id: string, message: string, effect: string, lines: string }}
+ */
+export function parseDisruption(raw) {
+  const message =
+    plainText(raw.messages?.[0]?.text) || plainText(raw.cause) || plainText(raw.severity?.name);
+  const effect = String(raw.severity?.effect ?? '').toLowerCase();
+  const lines = [
+    ...new Set(
+      (raw.impacted_objects ?? [])
+        .map((o) => o.pt_object)
+        .filter((o) => o?.embedded_type === 'line' && o.name)
+        .map((o) => o.name),
+    ),
+  ];
+  return {
+    id: String(raw.id ?? raw.disruption_id ?? message),
+    message: message || String(raw.id ?? ''),
+    effect: DISRUPTION_EFFECTS.includes(effect) ? effect : 'other_effect',
+    lines: lines.join(', '),
+  };
+}
+
 /**
  * Next departures and active disruptions of a stop area.
  * @returns {Promise<{ departures: { at: Date, line: string, direction: string }[],
- *   disruptions: string[] }>}
+ *   disruptions: { id: string, message: string, effect: string, lines: string }[] }>}
  */
-export async function fetchStopArea(config, stopAreaId, count = 5) {
+export async function fetchStopArea(config, stopAreaId, count = 8) {
   const data = await request(
     config,
     `/coverage/${encodeURIComponent(config.coverage)}/stop_areas/${encodeURIComponent(stopAreaId)}/departures`,
@@ -92,10 +137,11 @@ export async function fetchStopArea(config, stopAreaId, count = 5) {
     }))
     .filter((d) => d.at)
     .sort((a, b) => a.at - b.at);
+  const seen = new Set();
   const disruptions = (data.disruptions ?? [])
     .filter((d) => d.status === 'active')
-    .map((d) => d.messages?.[0]?.text ?? d.cause ?? d.severity?.name ?? d.id)
-    .filter(Boolean);
+    .map(parseDisruption)
+    .filter((d) => d.message && !seen.has(d.id) && seen.add(d.id));
   return { departures, disruptions };
 }
 

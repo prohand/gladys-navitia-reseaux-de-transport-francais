@@ -7,7 +7,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { createFakeGladys } from '@gladysassistant/integration-sdk/testing';
+import { registerHandlers } from '../src/app.js';
 import { DEFAULT_CONFIG } from '../src/config.js';
+import { SCENE_ACTIONS, SCENE_TRIGGERS, createEventTracker } from '../src/scenes.js';
+import { WIDGET_KEY } from '../src/widgets.js';
 
 const manifest = JSON.parse(
   await readFile(new URL('../gladys-assistant-integration.json', import.meta.url), 'utf8'),
@@ -33,6 +37,11 @@ const HANDLED_ACTIONS = ['test_connection'];
 // release accepting them. The store validator refuses a manifest whose
 // `gladys_version` minimum is lower: these tests catch it before a release.
 const CATEGORIES_MIN_GLADYS_VERSION = [4, 86, 0];
+const SCENES_AND_WIDGETS_MIN_GLADYS_VERSION = [5, 1, 0];
+const COUNTRIES_MIN_GLADYS_VERSION = [5, 3, 0];
+
+// Every multi-language text of the manifest is written in these languages.
+const LANGUAGES = ['de', 'en', 'es', 'fr'];
 
 // Minimum version of the manifest `gladys_version` range, e.g. [5, 1, 0].
 function minGladysVersion() {
@@ -139,7 +148,103 @@ test('every manifest action has a registered handler', () => {
 });
 
 test('the integration is cloud-only and declares its API key as a secret', () => {
+  // Only api.navitia.io is called: nothing on the home network.
   assert.deepEqual(manifest.transports, ['cloud']);
   const apiKey = manifest.config_schema.find((f) => f.key === 'api_key');
   assert.equal(apiKey.type, 'secret');
+});
+
+test('the service is French: countries is FR, which requires Gladys >= 5.3.0', () => {
+  assert.deepEqual(manifest.countries, ['FR']);
+  assert.ok(isAtLeast(minGladysVersion(), COUNTRIES_MIN_GLADYS_VERSION));
+});
+
+test('scene triggers, scene actions and widgets require Gladys >= 5.1.0', () => {
+  assert.ok(manifest.scene_triggers.length > 0);
+  assert.ok(manifest.scene_actions.length > 0);
+  assert.ok(manifest.widgets.length > 0);
+  assert.ok(isAtLeast(minGladysVersion(), SCENES_AND_WIDGETS_MIN_GLADYS_VERSION));
+});
+
+test('every multi-language text of the manifest is in en, fr, de and es', () => {
+  // Walk the whole manifest: any object holding an `en` string is a text.
+  const missing = [];
+  const walk = (node, path) => {
+    if (Array.isArray(node)) {
+      node.forEach((child, i) => walk(child, `${path}[${i}]`));
+    } else if (node && typeof node === 'object') {
+      if (typeof node.en === 'string') {
+        for (const lang of LANGUAGES) {
+          if (typeof node[lang] !== 'string' || !node[lang].trim()) {
+            missing.push(`${path}.${lang}`);
+          }
+        }
+      } else {
+        for (const [key, child] of Object.entries(node)) walk(child, `${path}.${key}`);
+      }
+    }
+  };
+  walk(manifest, 'manifest');
+  assert.deepEqual(missing, []);
+});
+
+test('the scene triggers are the ones the code fires, with matching data keys', () => {
+  assert.deepEqual(
+    manifest.scene_triggers.map((t) => t.key).sort(),
+    Object.values(SCENE_TRIGGERS).sort(),
+  );
+  // Produce one event of each kind and compare its data with the declaration:
+  // the core keeps only the declared field and variable keys.
+  const gladys = createFakeGladys();
+  const tracker = createEventTracker();
+  const stop = { id: 'stop_area:X', label: 'X' };
+  const d = { id: 'd', message: 'm', effect: 'detour', lines: 'B' };
+  const events = [
+    ...tracker.success(gladys, stop, { departures: [], disruptions: [] }),
+    ...tracker.success(gladys, stop, { departures: [], disruptions: [d] }),
+    ...tracker.success(gladys, stop, { departures: [], disruptions: [] }),
+    ...tracker.failure(gladys, stop, new Error('e')),
+  ];
+  for (const trigger of manifest.scene_triggers) {
+    const event = events.find((e) => e.key === trigger.key);
+    assert.ok(event, `trigger "${trigger.key}" is never fired`);
+    // A key can be both a filter field and a variable (the disruption effect).
+    const declared = [
+      ...new Set([...(trigger.fields ?? []), ...trigger.variables].map((f) => f.key)),
+    ].sort();
+    assert.deepEqual(Object.keys(event.data).sort(), declared, `trigger "${trigger.key}" data`);
+  }
+});
+
+test('the disruption effect filter lists the effects the code emits', async () => {
+  const { DISRUPTION_EFFECTS } = await import('../src/navitia.js');
+  const field = manifest.scene_triggers
+    .find((t) => t.key === SCENE_TRIGGERS.DISRUPTION_STARTED)
+    .fields.find((f) => f.key === 'effect');
+  assert.deepEqual(
+    field.options.map((o) => o.value),
+    DISRUPTION_EFFECTS,
+  );
+});
+
+test('every scene action and widget of the manifest has a registered handler', async () => {
+  assert.deepEqual(
+    manifest.scene_actions.map((a) => a.key).sort(),
+    Object.values(SCENE_ACTIONS).sort(),
+  );
+  assert.deepEqual(
+    manifest.widgets.map((w) => w.key),
+    [WIDGET_KEY],
+  );
+  // Without a configured key every handler answers, none says "not implemented".
+  const gladys = createFakeGladys();
+  registerHandlers(gladys);
+  for (const action of manifest.scene_actions) {
+    const ack = await gladys.fake.sceneAction(action.key, {});
+    assert.notEqual(ack.error, 'not implemented', `scene action "${action.key}"`);
+  }
+  for (const widget of manifest.widgets) {
+    const ack = await gladys.fake.widgetGet(widget.key);
+    assert.equal(ack.success, true, `widget "${widget.key}"`);
+  }
 });

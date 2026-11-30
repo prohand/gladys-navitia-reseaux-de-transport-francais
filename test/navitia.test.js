@@ -1,6 +1,12 @@
 import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkCoverage, fetchStopArea, minutesUntil, parseNavitiaDate } from '../src/navitia.js';
+import {
+  checkCoverage,
+  fetchStopArea,
+  minutesUntil,
+  parseDisruption,
+  parseNavitiaDate,
+} from '../src/navitia.js';
 
 const realFetch = globalThis.fetch;
 afterEach(() => {
@@ -40,7 +46,8 @@ test('fetchStopArea sends the key as basic auth and parses the response', async 
           },
         ],
         disruptions: [
-          { status: 'active', messages: [{ text: 'Trafic perturbé' }] },
+          { id: 'd1', status: 'active', messages: [{ text: 'Trafic perturbé' }] },
+          { id: 'd1', status: 'active', messages: [{ text: 'Trafic perturbé' }] },
           { status: 'past', messages: [{ text: 'Old' }] },
         ],
       }),
@@ -56,7 +63,11 @@ test('fetchStopArea sends the key as basic auth and parses the response', async 
     result.departures.map((d) => d.direction),
     ['Robinson', 'Mitry'],
   );
-  assert.deepEqual(result.disruptions, ['Trafic perturbé']);
+  // Active only, deduplicated by id.
+  assert.deepEqual(
+    result.disruptions.map((d) => [d.id, d.message]),
+    [['d1', 'Trafic perturbé']],
+  );
 });
 
 test('requests fail with a clear message, without leaking the key', async () => {
@@ -76,4 +87,27 @@ test('checkCoverage resolves the coverage id', async () => {
     json: async () => ({ regions: [{ id: 'sncf' }] }),
   });
   assert.equal(await checkCoverage(config), 'sncf');
+});
+
+test('parseDisruption keeps plain text, a known effect and the lines affected', () => {
+  const d = parseDisruption({
+    id: 'abc',
+    severity: { effect: 'SIGNIFICANT_DELAYS', name: 'retards' },
+    messages: [{ text: '<p>Retards&nbsp;importants</p>\n<b>sur la ligne</b>' }],
+    impacted_objects: [
+      { pt_object: { embedded_type: 'line', name: 'RER B' } },
+      { pt_object: { embedded_type: 'line', name: 'RER B' } },
+      { pt_object: { embedded_type: 'stop_area', name: 'Gare' } },
+      { pt_object: { embedded_type: 'line', name: 'RER D' } },
+    ],
+  });
+  assert.deepEqual(d, {
+    id: 'abc',
+    message: 'Retards importants sur la ligne',
+    effect: 'significant_delays',
+    lines: 'RER B, RER D',
+  });
+  const unknown = parseDisruption({ id: 'x', cause: 'travaux', severity: { effect: 'WEIRD' } });
+  assert.equal(unknown.message, 'travaux');
+  assert.equal(unknown.effect, 'other_effect');
 });
