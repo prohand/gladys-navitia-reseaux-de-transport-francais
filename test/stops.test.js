@@ -7,6 +7,7 @@ import {
   buildDiscoveredDevices,
   buildStates,
   createPoller,
+  summarizeStop,
   testConnection,
 } from '../src/stops.js';
 
@@ -54,7 +55,7 @@ test('buildStates publishes minutes and texts, skipping past departures', () => 
         { at: new Date('2026-01-01T10:05:00Z'), line: 'B', direction: 'Mitry' },
         { at: new Date('2026-01-01T10:12:00Z'), line: 'B', direction: 'Robinson' },
       ],
-      disruptions: ['Travaux'],
+      disruptions: [{ id: 'd', message: 'Travaux', effect: 'detour', lines: '' }],
     },
     now,
   );
@@ -94,4 +95,31 @@ test('testConnection reports a missing key and a reachable coverage', async () =
   assert.match(noKey.en, /API key/);
   const ok = await testConnection(config, async () => 'sncf');
   assert.match(ok.en, /sncf/);
+});
+
+test('summarizeStop filters by line and says null when nothing leaves', () => {
+  const now = new Date('2026-01-01T10:00:00Z');
+  const result = {
+    departures: [
+      { at: new Date('2026-01-01T10:03:00Z'), line: 'A', direction: 'Boissy' },
+      { at: new Date('2026-01-01T10:07:00Z'), line: 'B', direction: 'Mitry' },
+    ],
+    disruptions: [],
+  };
+  const b = summarizeStop(result, now, ' b ');
+  assert.equal(b.line, 'B');
+  assert.equal(b.minutes, 7);
+  assert.equal(b.following_minutes, null);
+  const none = summarizeStop(result, now, 'Z');
+  assert.equal(none.minutes, null);
+  assert.equal(none.departures, '');
+});
+
+test('testConnection answers in the four languages', async () => {
+  for (const message of [
+    await testConnection({ api_key: '' }, async () => 'x'),
+    await testConnection(config, async () => 'sncf'),
+  ]) {
+    assert.deepEqual(Object.keys(message).sort(), ['de', 'en', 'es', 'fr']);
+  }
 });

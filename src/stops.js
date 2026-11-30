@@ -74,38 +74,72 @@ export function buildDiscoveredDevices(gladys, config) {
   return config.stop_areas.map((stop) => buildStopDevice(gladys, stop));
 }
 
+// A departure stays "upcoming" for 30 s after its time: the train is at the
+// platform.
+const DEPARTED_GRACE_MS = 30000;
+
+/**
+ * The departures not gone yet, optionally restricted to one line (label,
+ * case-insensitive), in time order.
+ */
+export function upcomingDepartures(departures, now = new Date(), line = '') {
+  const wanted = String(line ?? '')
+    .trim()
+    .toLowerCase();
+  return departures.filter(
+    (d) =>
+      d.at.getTime() >= now.getTime() - DEPARTED_GRACE_MS &&
+      (!wanted || d.line.toLowerCase() === wanted),
+  );
+}
+
+/** "B → Mitry 5 min" */
+export function formatDeparture(departure, now = new Date()) {
+  const label = [departure.line, departure.direction].filter(Boolean).join(' → ');
+  return `${label} ${minutesUntil(departure.at, now)} min`;
+}
+
+/**
+ * Flat summary of a stop area read: the scene event variables, the scene
+ * action outputs and the widget all derive from it.
+ */
+export function summarizeStop({ departures, disruptions }, now = new Date(), line = '') {
+  const upcoming = upcomingDepartures(departures, now, line);
+  const [first, second] = upcoming;
+  return {
+    line: first?.line ?? '',
+    direction: first?.direction ?? '',
+    minutes: first ? minutesUntil(first.at, now) : null,
+    following_minutes: second ? minutesUntil(second.at, now) : null,
+    departures: upcoming.map((d) => formatDeparture(d, now)).join(' · '),
+    disruptions: disruptions.map((d) => d.message).join(' · '),
+    disruption_count: disruptions.length,
+  };
+}
+
 /**
  * Format the states to publish for a stop area.
  */
-export function buildStates(gladys, stopAreaId, { departures, disruptions }, now = new Date()) {
+export function buildStates(gladys, stopAreaId, result, now = new Date()) {
   const ids = gladys.externalIds(DEVICE_TYPE, stopAreaId);
-  const upcoming = departures.filter((d) => d.at.getTime() >= now.getTime() - 30000);
+  const summary = summarizeStop(result, now);
   const states = [];
-  const [first, second] = upcoming;
-  if (first) {
-    states.push({
-      device_feature_external_id: ids.feature(FEATURE.NEXT),
-      state: minutesUntil(first.at, now),
-    });
+  if (summary.minutes !== null) {
+    states.push({ device_feature_external_id: ids.feature(FEATURE.NEXT), state: summary.minutes });
   }
-  if (second) {
+  if (summary.following_minutes !== null) {
     states.push({
       device_feature_external_id: ids.feature(FEATURE.FOLLOWING),
-      state: minutesUntil(second.at, now),
+      state: summary.following_minutes,
     });
   }
-  const summary = upcoming
-    .map(
-      (d) => `${[d.line, d.direction].filter(Boolean).join(' → ')} ${minutesUntil(d.at, now)} min`,
-    )
-    .join(' · ');
   states.push({
     device_feature_external_id: ids.feature(FEATURE.SUMMARY),
-    text: truncate(summary || '-'),
+    text: truncate(summary.departures || '-'),
   });
   states.push({
     device_feature_external_id: ids.feature(FEATURE.DISRUPTIONS),
-    text: truncate(disruptions.length ? disruptions.join(' · ') : '-'),
+    text: truncate(summary.disruptions || '-'),
   });
   return states;
 }
@@ -117,6 +151,7 @@ export async function pollStop(gladys, config, stopAreaId) {
   logger.info(`Polling ${stopAreaId}`);
   const result = await fetchStopArea(config, stopAreaId);
   await gladys.publishStates(buildStates(gladys, stopAreaId, result));
+  return result;
 }
 
 /**
@@ -132,9 +167,10 @@ const POLL_TOLERANCE_MS = DEVICE_POLL_FREQUENCIES.EVERY_MINUTES / 2;
 
 /**
  * Create the `onPoll` dispatcher honouring the user's `poll_frequency`.
- * Resolves `true` when the device was read, `false` when skipped.
+ * Resolves `true` when the device was read, `false` when skipped. `read`
+ * performs the read itself (the app adds the scene events around it).
  */
-export function createPoller() {
+export function createPoller(read = (gladys, config, stop) => pollStop(gladys, config, stop.id)) {
   const lastReads = new Map();
   return async function pollDevice(gladys, device, config) {
     const stop = findStopByDevice(gladys, config, device);
@@ -146,7 +182,7 @@ export function createPoller() {
     if (last !== undefined && now - last < config.poll_frequency * 1000 - POLL_TOLERANCE_MS) {
       return false;
     }
-    await pollStop(gladys, config, stop.id);
+    await read(gladys, config, stop);
     lastReads.set(device.external_id, now);
     return true;
   };
@@ -160,11 +196,15 @@ export async function testConnection(config, checkCoverage) {
     return {
       en: 'Enter your Navitia API key first.',
       fr: "Saisissez d'abord votre clé d'API Navitia.",
+      de: 'Geben Sie zuerst Ihren Navitia-API-Schlüssel ein.',
+      es: 'Introduzca primero su clave de API de Navitia.',
     };
   }
   const coverage = await checkCoverage(config);
   return {
     en: `Navitia OK: coverage "${coverage}" is reachable.`,
     fr: `Navitia OK : la couverture « ${coverage} » est accessible.`,
+    de: `Navitia OK: Abdeckung „${coverage}“ ist erreichbar.`,
+    es: `Navitia OK: la cobertura «${coverage}» es accesible.`,
   };
 }

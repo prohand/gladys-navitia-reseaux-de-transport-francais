@@ -10,6 +10,19 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- Scene triggers: "Departures updated" (after each read of a stop area), "New disruption" (with an effect filter), "Disruption over" and "Stop area unreachable", each filterable by stop area.
+- Scene actions: "Get the next departures" (one stop area, optional line, with the next departures as outputs) and "Refresh all stop areas".
+- "Next departures" dashboard widget: next departures and active disruptions of a stop area, with a refresh button.
+- German and Spanish texts everywhere in the manifest, in the action and status messages, and a "Scenes and dashboards" section in the four documentation files.
+
+### Changed
+
+- The manifest declares `countries: ["FR"]` (Navitia covers French networks), which raises the minimum Gladys version to 5.3.0.
+- Disruption messages are cleaned of HTML, deduplicated, and now read with their effect and the lines affected.
+- `SECURITY.md` names the integration and links to the repository's Security tab.
+
 ## [1.2.0] - 2026-11-29
 
 ## [1.1.1] - 2026-11-28

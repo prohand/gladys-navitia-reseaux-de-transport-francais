@@ -10,35 +10,44 @@
   },
   "version": "1.2.0",
   "docker_image": "ghcr.io/prohand/gladys-navitia-reseaux-de-transport-francais:1.2.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-navitia-reseaux-de-transport-francais/main/cover.png",
   "categories": ["transport"],
   "transports": ["cloud"],
+  "countries": ["FR"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
       "label": {
         "en": "Getting started",
-        "fr": "Pour commencer"
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
       "description": {
         "en": "Create a free account on navitia.io to get an API key, then list the stop areas to follow (ids such as stop_area:SNCF:87271007).",
-        "fr": "Créez un compte gratuit sur navitia.io pour obtenir une clé d'API, puis listez les arrêts à suivre (identifiants du type stop_area:SNCF:87271007)."
+        "fr": "Créez un compte gratuit sur navitia.io pour obtenir une clé d'API, puis listez les arrêts à suivre (identifiants du type stop_area:SNCF:87271007).",
+        "de": "Erstellen Sie ein kostenloses Konto auf navitia.io, um einen API-Schlüssel zu erhalten, und listen Sie dann die Haltestellen auf (IDs wie stop_area:SNCF:87271007).",
+        "es": "Cree una cuenta gratuita en navitia.io para obtener una clave de API y luego indique las paradas a seguir (identificadores como stop_area:SNCF:87271007)."
       },
       "links": [
         {
           "url": "https://www.navitia.io/register",
           "label": {
             "en": "Get a Navitia API key",
-            "fr": "Obtenir une clé d'API Navitia"
+            "fr": "Obtenir une clé d'API Navitia",
+            "de": "Navitia-API-Schlüssel erhalten",
+            "es": "Obtener una clave de API de Navitia"
           }
         },
         {
           "url": "https://doc.navitia.io",
           "label": {
             "en": "Navitia documentation",
-            "fr": "Documentation Navitia"
+            "fr": "Documentation Navitia",
+            "de": "Navitia-Dokumentation",
+            "es": "Documentación de Navitia"
           }
         }
       ]
@@ -48,7 +57,9 @@
       "type": "secret",
       "label": {
         "en": "API key",
-        "fr": "Clé d'API"
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave de API"
       },
       "required": true
     },
@@ -57,15 +68,21 @@
       "type": "string",
       "label": {
         "en": "Coverage",
-        "fr": "Couverture"
+        "fr": "Couverture",
+        "de": "Abdeckung",
+        "es": "Cobertura"
       },
       "description": {
         "en": "Navitia coverage of your network, e.g. sncf, fr-idf (Île-de-France) or fr-se.",
-        "fr": "Couverture Navitia de votre réseau, ex. sncf, fr-idf (Île-de-France) ou fr-se."
+        "fr": "Couverture Navitia de votre réseau, ex. sncf, fr-idf (Île-de-France) ou fr-se.",
+        "de": "Navitia-Abdeckung Ihres Netzes, z. B. sncf, fr-idf (Île-de-France) oder fr-se.",
+        "es": "Cobertura Navitia de su red, p. ej. sncf, fr-idf (Isla de Francia) o fr-se."
       },
       "placeholder": {
         "en": "e.g. sncf",
-        "fr": "ex. sncf"
+        "fr": "ex. sncf",
+        "de": "z. B. sncf",
+        "es": "p. ej. sncf"
       },
       "required": true,
       "default": "sncf"
@@ -75,15 +92,21 @@
       "type": "string",
       "label": {
         "en": "Stop areas",
-        "fr": "Arrêts"
+        "fr": "Arrêts",
+        "de": "Haltestellen",
+        "es": "Paradas"
       },
       "description": {
         "en": "Stop area ids, separated by commas or new lines. Add |Name after an id to name the device.",
-        "fr": "Identifiants d'arrêts, séparés par des virgules ou des retours à la ligne. Ajoutez |Nom après un identifiant pour nommer l'appareil."
+        "fr": "Identifiants d'arrêts, séparés par des virgules ou des retours à la ligne. Ajoutez |Nom après un identifiant pour nommer l'appareil.",
+        "de": "Haltestellen-IDs, durch Kommas oder Zeilenumbrüche getrennt. Fügen Sie |Name nach einer ID hinzu, um das Gerät zu benennen.",
+        "es": "Identificadores de paradas, separados por comas o saltos de línea. Añada |Nombre tras un identificador para nombrar el dispositivo."
       },
       "placeholder": {
         "en": "stop_area:SNCF:87271007|Gare de Lyon",
-        "fr": "stop_area:SNCF:87271007|Gare de Lyon"
+        "fr": "stop_area:SNCF:87271007|Gare de Lyon",
+        "de": "stop_area:SNCF:87271007|Gare de Lyon",
+        "es": "stop_area:SNCF:87271007|Gare de Lyon"
       },
       "required": true
     },
@@ -92,11 +115,15 @@
       "type": "number",
       "label": {
         "en": "Refresh interval (s)",
-        "fr": "Intervalle de rafraîchissement (s)"
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
       },
       "description": {
         "en": "How often departures are read, in seconds (one minute minimum).",
-        "fr": "Fréquence de lecture des passages, en secondes (une minute minimum)."
+        "fr": "Fréquence de lecture des passages, en secondes (une minute minimum).",
+        "de": "Wie oft die Abfahrten gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de las salidas, en segundos (un minuto como mínimo)."
       },
       "required": false,
       "default": 300,
@@ -109,9 +136,653 @@
       "key": "test_connection",
       "label": {
         "en": "Test the Navitia connection",
-        "fr": "Tester la connexion Navitia"
+        "fr": "Tester la connexion Navitia",
+        "de": "Navitia-Verbindung testen",
+        "es": "Probar la conexión con Navitia"
       },
       "timeout_seconds": 30
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "departures_updated",
+      "label": {
+        "en": "Departures updated",
+        "fr": "Passages mis à jour",
+        "de": "Abfahrten aktualisiert",
+        "es": "Salidas actualizadas"
+      },
+      "description": {
+        "en": "Fires after each read of a stop area, with its next departures.",
+        "fr": "Se déclenche après chaque lecture d'un arrêt, avec ses prochains passages.",
+        "de": "Wird nach jedem Lesen einer Haltestelle mit ihren nächsten Abfahrten ausgelöst.",
+        "es": "Se activa tras cada lectura de una parada, con sus próximas salidas."
+      },
+      "fields": [
+        {
+          "key": "stop",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Stop area",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "stop_name",
+          "type": "string",
+          "label": {
+            "en": "Stop name",
+            "fr": "Nom de l'arrêt",
+            "de": "Name der Haltestelle",
+            "es": "Nombre de la parada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Next line",
+            "fr": "Prochaine ligne",
+            "de": "Nächste Linie",
+            "es": "Próxima línea"
+          }
+        },
+        {
+          "key": "direction",
+          "type": "string",
+          "label": {
+            "en": "Next direction",
+            "fr": "Prochaine direction",
+            "de": "Nächste Richtung",
+            "es": "Próximo destino"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Next departure (min)",
+            "fr": "Prochain passage (min)",
+            "de": "Nächste Abfahrt (min)",
+            "es": "Próxima salida (min)"
+          }
+        },
+        {
+          "key": "following_minutes",
+          "type": "number",
+          "label": {
+            "en": "Following departure (min)",
+            "fr": "Passage suivant (min)",
+            "de": "Folgende Abfahrt (min)",
+            "es": "Salida siguiente (min)"
+          }
+        },
+        {
+          "key": "departures",
+          "type": "string",
+          "label": {
+            "en": "Next departures",
+            "fr": "Prochains passages",
+            "de": "Nächste Abfahrten",
+            "es": "Próximas salidas"
+          }
+        },
+        {
+          "key": "disruption_count",
+          "type": "number",
+          "label": {
+            "en": "Active disruptions",
+            "fr": "Perturbations en cours",
+            "de": "Aktive Störungen",
+            "es": "Incidencias activas"
+          }
+        }
+      ]
+    },
+    {
+      "key": "disruption_started",
+      "label": {
+        "en": "New disruption",
+        "fr": "Nouvelle perturbation",
+        "de": "Neue Störung",
+        "es": "Nueva incidencia"
+      },
+      "description": {
+        "en": "Fires when a new disruption affects the departures of a stop area.",
+        "fr": "Se déclenche quand une nouvelle perturbation touche les passages d'un arrêt.",
+        "de": "Wird ausgelöst, wenn eine neue Störung die Abfahrten einer Haltestelle betrifft.",
+        "es": "Se activa cuando una nueva incidencia afecta a las salidas de una parada."
+      },
+      "fields": [
+        {
+          "key": "stop",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Stop area",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "effect",
+          "type": "select",
+          "label": {
+            "en": "Effect",
+            "fr": "Effet",
+            "de": "Auswirkung",
+            "es": "Efecto"
+          },
+          "options": [
+            {
+              "value": "no_service",
+              "label": {
+                "en": "No service",
+                "fr": "Trafic interrompu",
+                "de": "Kein Verkehr",
+                "es": "Sin servicio"
+              }
+            },
+            {
+              "value": "reduced_service",
+              "label": {
+                "en": "Reduced service",
+                "fr": "Trafic réduit",
+                "de": "Eingeschränkter Verkehr",
+                "es": "Servicio reducido"
+              }
+            },
+            {
+              "value": "significant_delays",
+              "label": {
+                "en": "Significant delays",
+                "fr": "Retards importants",
+                "de": "Erhebliche Verspätungen",
+                "es": "Retrasos importantes"
+              }
+            },
+            {
+              "value": "detour",
+              "label": {
+                "en": "Detour",
+                "fr": "Déviation",
+                "de": "Umleitung",
+                "es": "Desvío"
+              }
+            },
+            {
+              "value": "additional_service",
+              "label": {
+                "en": "Additional service",
+                "fr": "Service supplémentaire",
+                "de": "Zusätzlicher Verkehr",
+                "es": "Servicio adicional"
+              }
+            },
+            {
+              "value": "modified_service",
+              "label": {
+                "en": "Modified service",
+                "fr": "Service modifié",
+                "de": "Geänderter Verkehr",
+                "es": "Servicio modificado"
+              }
+            },
+            {
+              "value": "stop_moved",
+              "label": {
+                "en": "Stop moved",
+                "fr": "Arrêt déplacé",
+                "de": "Haltestelle verlegt",
+                "es": "Parada trasladada"
+              }
+            },
+            {
+              "value": "other_effect",
+              "label": {
+                "en": "Other",
+                "fr": "Autre",
+                "de": "Sonstiges",
+                "es": "Otro"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "stop_name",
+          "type": "string",
+          "label": {
+            "en": "Stop name",
+            "fr": "Nom de l'arrêt",
+            "de": "Name der Haltestelle",
+            "es": "Nombre de la parada"
+          }
+        },
+        {
+          "key": "message",
+          "type": "string",
+          "label": {
+            "en": "Message",
+            "fr": "Message",
+            "de": "Meldung",
+            "es": "Mensaje"
+          }
+        },
+        {
+          "key": "effect",
+          "type": "string",
+          "label": {
+            "en": "Effect",
+            "fr": "Effet",
+            "de": "Auswirkung",
+            "es": "Efecto"
+          }
+        },
+        {
+          "key": "lines",
+          "type": "string",
+          "label": {
+            "en": "Lines affected",
+            "fr": "Lignes touchées",
+            "de": "Betroffene Linien",
+            "es": "Líneas afectadas"
+          }
+        },
+        {
+          "key": "disruption_count",
+          "type": "number",
+          "label": {
+            "en": "Active disruptions",
+            "fr": "Perturbations en cours",
+            "de": "Aktive Störungen",
+            "es": "Incidencias activas"
+          }
+        }
+      ]
+    },
+    {
+      "key": "disruption_ended",
+      "label": {
+        "en": "Disruption over",
+        "fr": "Perturbation terminée",
+        "de": "Störung beendet",
+        "es": "Incidencia terminada"
+      },
+      "description": {
+        "en": "Fires when a disruption no longer affects the departures of a stop area.",
+        "fr": "Se déclenche quand une perturbation ne touche plus les passages d'un arrêt.",
+        "de": "Wird ausgelöst, wenn eine Störung die Abfahrten einer Haltestelle nicht mehr betrifft.",
+        "es": "Se activa cuando una incidencia deja de afectar a las salidas de una parada."
+      },
+      "fields": [
+        {
+          "key": "stop",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Stop area",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "stop_name",
+          "type": "string",
+          "label": {
+            "en": "Stop name",
+            "fr": "Nom de l'arrêt",
+            "de": "Name der Haltestelle",
+            "es": "Nombre de la parada"
+          }
+        },
+        {
+          "key": "message",
+          "type": "string",
+          "label": {
+            "en": "Message",
+            "fr": "Message",
+            "de": "Meldung",
+            "es": "Mensaje"
+          }
+        },
+        {
+          "key": "effect",
+          "type": "string",
+          "label": {
+            "en": "Effect",
+            "fr": "Effet",
+            "de": "Auswirkung",
+            "es": "Efecto"
+          }
+        },
+        {
+          "key": "lines",
+          "type": "string",
+          "label": {
+            "en": "Lines affected",
+            "fr": "Lignes touchées",
+            "de": "Betroffene Linien",
+            "es": "Líneas afectadas"
+          }
+        },
+        {
+          "key": "disruption_count",
+          "type": "number",
+          "label": {
+            "en": "Active disruptions",
+            "fr": "Perturbations en cours",
+            "de": "Aktive Störungen",
+            "es": "Incidencias activas"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stop_unreachable",
+      "label": {
+        "en": "Stop area unreachable",
+        "fr": "Arrêt injoignable",
+        "de": "Haltestelle nicht erreichbar",
+        "es": "Parada inaccesible"
+      },
+      "description": {
+        "en": "Fires once when Navitia can no longer be read for a stop area.",
+        "fr": "Se déclenche une fois quand Navitia ne peut plus être lu pour un arrêt.",
+        "de": "Wird einmal ausgelöst, wenn Navitia für eine Haltestelle nicht mehr lesbar ist.",
+        "es": "Se activa una vez cuando Navitia ya no puede leerse para una parada."
+      },
+      "fields": [
+        {
+          "key": "stop",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Stop area",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "stop_name",
+          "type": "string",
+          "label": {
+            "en": "Stop name",
+            "fr": "Nom de l'arrêt",
+            "de": "Name der Haltestelle",
+            "es": "Nombre de la parada"
+          }
+        },
+        {
+          "key": "error",
+          "type": "string",
+          "label": {
+            "en": "Error",
+            "fr": "Erreur",
+            "de": "Fehler",
+            "es": "Error"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "get_next_departures",
+      "label": {
+        "en": "Get the next departures",
+        "fr": "Lire les prochains passages",
+        "de": "Nächste Abfahrten abrufen",
+        "es": "Obtener las próximas salidas"
+      },
+      "description": {
+        "en": "Reads a stop area now and gives its next departures to the following actions.",
+        "fr": "Lit un arrêt maintenant et donne ses prochains passages aux actions suivantes.",
+        "de": "Liest eine Haltestelle jetzt und gibt ihre nächsten Abfahrten an die folgenden Aktionen.",
+        "es": "Lee una parada ahora y pasa sus próximas salidas a las acciones siguientes."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "stop",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Stop area",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          },
+          "required": true
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line (optional)",
+            "fr": "Ligne (facultatif)",
+            "de": "Linie (optional)",
+            "es": "Línea (opcional)"
+          },
+          "description": {
+            "en": "Only the departures of this line, as displayed (e.g. B).",
+            "fr": "Seulement les passages de cette ligne, telle qu'affichée (ex. B).",
+            "de": "Nur die Abfahrten dieser Linie, wie angezeigt (z. B. B).",
+            "es": "Solo las salidas de esta línea, tal como se muestra (p. ej. B)."
+          },
+          "placeholder": {
+            "en": "e.g. B",
+            "fr": "ex. B",
+            "de": "z. B. B",
+            "es": "p. ej. B"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "stop_name",
+          "type": "string",
+          "label": {
+            "en": "Stop name",
+            "fr": "Nom de l'arrêt",
+            "de": "Name der Haltestelle",
+            "es": "Nombre de la parada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Next line",
+            "fr": "Prochaine ligne",
+            "de": "Nächste Linie",
+            "es": "Próxima línea"
+          }
+        },
+        {
+          "key": "direction",
+          "type": "string",
+          "label": {
+            "en": "Next direction",
+            "fr": "Prochaine direction",
+            "de": "Nächste Richtung",
+            "es": "Próximo destino"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Next departure (min)",
+            "fr": "Prochain passage (min)",
+            "de": "Nächste Abfahrt (min)",
+            "es": "Próxima salida (min)"
+          }
+        },
+        {
+          "key": "following_minutes",
+          "type": "number",
+          "label": {
+            "en": "Following departure (min)",
+            "fr": "Passage suivant (min)",
+            "de": "Folgende Abfahrt (min)",
+            "es": "Salida siguiente (min)"
+          }
+        },
+        {
+          "key": "departures",
+          "type": "string",
+          "label": {
+            "en": "Next departures",
+            "fr": "Prochains passages",
+            "de": "Nächste Abfahrten",
+            "es": "Próximas salidas"
+          }
+        },
+        {
+          "key": "disruptions",
+          "type": "string",
+          "label": {
+            "en": "Disruptions",
+            "fr": "Perturbations",
+            "de": "Störungen",
+            "es": "Incidencias"
+          }
+        },
+        {
+          "key": "disruption_count",
+          "type": "number",
+          "label": {
+            "en": "Active disruptions",
+            "fr": "Perturbations en cours",
+            "de": "Aktive Störungen",
+            "es": "Incidencias activas"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_all_stops",
+      "label": {
+        "en": "Refresh all stop areas",
+        "fr": "Rafraîchir tous les arrêts",
+        "de": "Alle Haltestellen aktualisieren",
+        "es": "Actualizar todas las paradas"
+      },
+      "description": {
+        "en": "Reads every configured stop area now and updates its device.",
+        "fr": "Lit maintenant tous les arrêts configurés et met à jour leurs appareils.",
+        "de": "Liest jetzt alle konfigurierten Haltestellen und aktualisiert ihre Geräte.",
+        "es": "Lee ahora todas las paradas configuradas y actualiza sus dispositivos."
+      },
+      "timeout_seconds": 60,
+      "outputs": [
+        {
+          "key": "stop_count",
+          "type": "number",
+          "label": {
+            "en": "Stop areas read",
+            "fr": "Arrêts lus",
+            "de": "Gelesene Haltestellen",
+            "es": "Paradas leídas"
+          }
+        },
+        {
+          "key": "failed_count",
+          "type": "number",
+          "label": {
+            "en": "Stop areas failed",
+            "fr": "Arrêts en échec",
+            "de": "Fehlgeschlagene Haltestellen",
+            "es": "Paradas con error"
+          }
+        },
+        {
+          "key": "disruption_count",
+          "type": "number",
+          "label": {
+            "en": "Active disruptions",
+            "fr": "Perturbations en cours",
+            "de": "Aktive Störungen",
+            "es": "Incidencias activas"
+          }
+        }
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "key": "departures",
+      "label": {
+        "en": "Next departures",
+        "fr": "Prochains passages",
+        "de": "Nächste Abfahrten",
+        "es": "Próximas salidas"
+      },
+      "description": {
+        "en": "Next departures and disruptions of a stop area.",
+        "fr": "Prochains passages et perturbations d'un arrêt.",
+        "de": "Nächste Abfahrten und Störungen einer Haltestelle.",
+        "es": "Próximas salidas e incidencias de una parada."
+      },
+      "icon": "clock",
+      "settings": [
+        {
+          "key": "stop",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Stop area",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          },
+          "required": true
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line (optional)",
+            "fr": "Ligne (facultatif)",
+            "de": "Linie (optional)",
+            "es": "Línea (opcional)"
+          },
+          "placeholder": {
+            "en": "e.g. B",
+            "fr": "ex. B",
+            "de": "z. B. B",
+            "es": "p. ej. B"
+          }
+        },
+        {
+          "key": "max_departures",
+          "type": "number",
+          "label": {
+            "en": "Departures shown",
+            "fr": "Passages affichés",
+            "de": "Angezeigte Abfahrten",
+            "es": "Salidas mostradas"
+          },
+          "default": 5,
+          "min": 1,
+          "max": 8
+        }
+      ],
+      "action_timeout_seconds": 30
     }
   ]
 }

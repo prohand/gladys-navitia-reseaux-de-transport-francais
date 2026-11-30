@@ -17,7 +17,31 @@ Verfolgen Sie die nächsten Abfahrten und Störungen der meisten französischen 
 
 ## Verwendung
 
-Jede Haltestelle wird zu einem Gerät, das der Gladys-Scan findet, mit: Minuten bis zur nächsten und zur folgenden Abfahrt, einer Textzusammenfassung der nächsten Abfahrten (Linie, Richtung) und den aktiven Störungen. Nutzen Sie sie in Dashboards und Szenen.
+Jede Haltestelle wird zu einem Gerät, das der Gladys-Scan findet, mit: Minuten bis zur nächsten und zur folgenden Abfahrt, einer Textzusammenfassung der nächsten Abfahrten (Linie, Richtung) und den aktiven Störungen. Nutzen Sie sie in Dashboards und Szenen, zusammen mit den Auslösern, Aktionen und dem Widget unten.
+
+## Szenen und Dashboards
+
+### Szenenauslöser
+
+Jeder lässt sich auf eine Haltestelle beschränken (Feld **Haltestelle**). Leer gelassen, startet jede Haltestelle die Szene.
+
+- **Abfahrten aktualisiert**: nach jedem Lesen einer Haltestelle (im Aktualisierungsintervall). Variablen: Name der Haltestelle, nächste Linie, nächste Richtung, Minuten bis zur nächsten und zur folgenden Abfahrt, Zusammenfassung der nächsten Abfahrten, Anzahl der Störungen.
+- **Neue Störung**: eine Störung erscheint bei den nächsten Abfahrten einer Haltestelle. Optionaler Filter nach **Auswirkung** (kein Verkehr, eingeschränkter Verkehr, erhebliche Verspätungen, Umleitung...). Variablen: Name der Haltestelle, Meldung, Auswirkung, betroffene Linien, Anzahl aktiver Störungen.
+- **Störung beendet**: eine Störung betrifft die Haltestelle nicht mehr. Gleiche Variablen.
+- **Haltestelle nicht erreichbar**: Navitia ist für eine Haltestelle nicht mehr lesbar (Schlüssel abgelehnt, Dienst nicht verfügbar...). Einmal pro Ausfall, erneut nach einer Wiederherstellung. Variablen: Name der Haltestelle, Fehler.
+
+Die beim Start der Integration bereits laufenden Störungen dienen als Ausgangsstand: Sie lösen **Neue Störung** nicht aus.
+
+### Szenenaktionen
+
+- **Nächste Abfahrten abrufen**: liest eine Haltestelle sofort (optionale **Linie**, wie angezeigt, z. B. `B`) und aktualisiert ihr Gerät. Die folgenden Aktionen erhalten den Namen der Haltestelle, die Linie, die Richtung, die Minuten bis zur nächsten und zur folgenden Abfahrt (leer, wenn es keine gibt), die Zusammenfassung der Abfahrten, die Störungen und ihre Anzahl. Zum Beispiel: „Der nächste RER {{line}} fährt in {{minutes}} Minuten“.
+- **Alle Haltestellen aktualisieren**: liest sofort alle konfigurierten Haltestellen. Ausgaben: gelesene Haltestellen, fehlgeschlagene Haltestellen, Anzahl der Störungen.
+
+Diese Aktionen lösen keinen Auslöser der Integration aus, damit eine Szene nicht in einer Schleife läuft.
+
+### Dashboard-Widget
+
+Das Widget **Nächste Abfahrten** zeigt für die gewählte Haltestelle: die Minuten bis zu den nächsten zwei Abfahrten, die Liste der nächsten Abfahrten (Linie, Richtung, Minuten), die aktiven Störungen und eine Schaltfläche **Aktualisieren**. Einstellungen: Haltestelle, optionale Linie, Anzahl der angezeigten Abfahrten (1 bis 8).
 
 ## Hilfe
 
