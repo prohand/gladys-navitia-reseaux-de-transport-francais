@@ -1,6 +1,6 @@
 {
   "name": "gladys-navitia-reseaux-de-transport-francais",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
   "type": "module",
