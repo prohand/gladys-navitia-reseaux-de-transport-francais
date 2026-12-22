@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-22
+
 ## [1.3.0] - 2026-11-30
 
 ### Added
@@ -45,7 +47,8 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather provider, scenes and widgets.
 
-[Unreleased]: https://github.com/prohand/gladys-navitia-reseaux-de-transport-francais/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/prohand/gladys-navitia-reseaux-de-transport-francais/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/prohand/gladys-navitia-reseaux-de-transport-francais/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/prohand/gladys-navitia-reseaux-de-transport-francais/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/prohand/gladys-navitia-reseaux-de-transport-francais/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/prohand/gladys-navitia-reseaux-de-transport-francais/compare/v1.1.0...v1.1.1
